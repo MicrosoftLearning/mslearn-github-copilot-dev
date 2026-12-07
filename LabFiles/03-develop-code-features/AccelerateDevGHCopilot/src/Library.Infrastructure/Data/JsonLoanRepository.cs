@@ -27,6 +27,12 @@ public class JsonLoanRepository : ILoanRepository
         return null;
     }
 
+    public async Task<List<Loan>> GetAllLoans()
+    {
+        await _jsonData.EnsureDataLoaded();
+        return _jsonData.Loans!.Select(_jsonData.GetPopulatedLoan).ToList();
+    }
+
     public async Task UpdateLoan(Loan loan)
     {
         Loan? existingLoan = null;
