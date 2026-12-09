@@ -31,7 +31,7 @@ public class ConsoleApp
 
     public async Task Run()
     {
-        while (true)
+        while (_currentState != ConsoleState.Quit)
         {
             switch (_currentState)
             {
@@ -53,19 +53,19 @@ public class ConsoleApp
 
     async Task<ConsoleState> PatronSearch()
     {
-        string searchInput = ReadPatronName();
+        string searchInput = ReadPatronName().Trim();
 
         matchingPatrons = await _patronRepository.SearchPatrons(searchInput);
 
-        // Guard-style clauses for edge cases
-        if (matchingPatrons.Count > 20)
-        {
-            Console.WriteLine("More than 20 patrons satisfy the search, please provide more specific input...");
-            return ConsoleState.PatronSearch;
-        }
-        else if (matchingPatrons.Count == 0)
+        if (matchingPatrons.Count == 0)
         {
             Console.WriteLine("No matching patrons found.");
+            return ConsoleState.PatronSearch;
+        }
+
+        if (matchingPatrons.Count > 20)
+        {
+            Console.WriteLine("More than 20 patrons satisfy the search. Please provide more specific input.");
             return ConsoleState.PatronSearch;
         }
 
