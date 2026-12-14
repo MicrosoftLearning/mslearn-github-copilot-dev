@@ -25,7 +25,7 @@ Your lab environment must include the following:
 - Git 2.48 or later
 - Either .NET or Python:
 
-    - **.NET SDK 9.0** or later with Visual Studio Code with the **C# Dev Kit** extension.
+    - **.NET SDK 10.0** or later with Visual Studio Code with the **C# Dev Kit** extension.
     - **Python 3.10** or later with Visual Studio Code with the **Python** extension
 
 - Access to a GitHub account with GitHub Copilot enabled.
@@ -176,7 +176,7 @@ Use the following steps to complete this section of the exercise:
 
     - Add Context button: The Add Context button is located in bottom section of the Chat view. You can use this button search for resources that add context to Chat session. The resources can be anything from internal project files to public repositories on GitHub that are external to your organization.
 
-    - Set Agent menu: The Set Agent dropdown menu is located to the right of the Add Context button (or to the right of the Start Voice Chat button if the VS Code Speech extension is installeds). Based on your specific needs, you can choose between different modes of chat:
+    - Set Agent menu: The Set Agent dropdown menu is located to the right of the Add Context button (or to the right of the Start Voice Chat button if the VS Code Speech extension is installed). Based on your specific needs, you can choose between different modes of chat:
 
         - **Ask**: Use this mode to ask GitHub Copilot questions about your codebase. You can use Ask mode to explain code, suggest changes, or provide information about the codebase.
         - **Plan**: Use this mode to plan code changes in your workspace before implementing them. When you select the Plan mode, GitHub Copilot provides a structured response that breaks down the task into smaller steps, helping you understand the overall approach before any code changes are made. The Plan mode is usually reserved for highly complex tasks.
@@ -233,10 +233,18 @@ Use the following steps to complete this section of the exercise:
 
     ```bash
     mkdir HelloWorldApp
-    cd HelloWorldApp
-    echo "print('Hello World')" > Program.py
-    code .
+    code HelloWorldApp
     ```
+
+    In the new Visual Studio Code window, select **File** > **New File**, name the file **Program.py**, add the following line of code, and then save the file:
+
+    ```python
+    print('Hello World')
+    ```
+
+    > **NOTE**: Create **Program.py** in the code editor rather than with a terminal command such as `echo "print('Hello World')" > Program.py`. In Windows PowerShell 5.1, that command saves the file as UTF-16, and Python can't run the file.
+
+    The remaining steps in this exercise refer to **Program.cs** for C#. If you're using Python, use **Program.py** wherever the steps refer to **Program.cs**, and use the Python code snippets.
 
 ### Explore the Quick Chat features
 
@@ -264,6 +272,8 @@ Use the following steps to complete this section of the exercise:
     Tell me about the Program.cs file
     ```
 
+    If you're using Python, submit `Tell me about the Program.py file` instead.
+
 1. Take a moment to review the response.
 
     As long as you haven't opened the Program.cs file in the editor or added it to the Quick Chat context, GitHub Copilot is unable to provide specific information about the file. It may ask you to add the file to the context.
@@ -279,6 +289,8 @@ Use the following steps to complete this section of the exercise:
     ```text
     Tell me about the Program.cs file
     ```
+
+    If you're using Python, resubmit `Tell me about the Program.py file` instead.
 
 1. Notice that the new response provides a detailed description of your Program.cs file, including what it does and how to run it.
 
@@ -308,6 +320,8 @@ Use the following steps to complete this section of the exercise:
 
 1. Open the Program.cs file in the code editor, and then replace the existing code with the following code snippet:
 
+    **For C#:**
+
     ```csharp
 
     using System;
@@ -324,9 +338,22 @@ Use the following steps to complete this section of the exercise:
 
     ```
 
+    **Or for Python (Program.py):**
+
+    ```python
+    def main():
+        print("Hello World")
+
+
+    if __name__ == "__main__":
+        main()
+    ```
+
 1. Ensure that you have the Chat view open and that the **Ask** agent is selected.
 
 1. Select the following code:
+
+    **For C#:**
 
     ```csharp
 
@@ -337,7 +364,14 @@ Use the following steps to complete this section of the exercise:
 
     ```
 
-    Notice that the Chat view context is updated to specify the selected code lines in the Program.cs file.
+    **Or for Python:**
+
+    ```python
+    def main():
+        print("Hello World")
+    ```
+
+    Notice that the Chat view context is updated to specify the selected code lines in the Program.cs (or Program.py) file.
 
 1. In the Chat view, enter the following prompt:
 
@@ -351,7 +385,7 @@ Use the following steps to complete this section of the exercise:
 
     Notice that the response includes a code snippet. When you hover the mouse pointer over the code, the Chat view displays buttons in the upper right corner of the code that provide the following options:
 
-    - **Apply to Program.cs**: Use the Apply to Program.cs option to apply the suggested code update to the Program.cs file.
+    - **Apply to Program.cs** (or **Apply to Program.py**): Use this option to apply the suggested code update to the file.
     - **Insert at Cursor**: Use the Insert at Cursor option to insert the suggested code update at the current cursor position in the editor.
     - **Copy**: Use the Copy option to copy the suggested code update to the clipboard.
 
@@ -394,7 +428,7 @@ Both features are enabled by default and can be configured via the GitHub Copilo
 
 Use the following steps to complete this section of the exercise:
 
-1. With the Program.cs file open in the code editor, position the cursor at the end of the Console.WriteLine statement.
+1. With the Program.cs (or Program.py) file open in the code editor, position the cursor at the end of the `Console.WriteLine` statement (or the `print` statement in Python).
 
 1. To generate a code completion suggestion, press **Enter**.
 
@@ -412,9 +446,11 @@ Next edit suggestions predict your next code edit based on changes you've alread
 
 Use the following steps to complete this section of the exercise:
 
-1. Ensure that you have the Program.cs file open in the code editor.
+1. Ensure that you have the Program.cs (or Program.py) file open in the code editor.
 
-1. Replace the existing Program class with the following code snippet:
+1. Replace the existing code with the following code snippet:
+
+    **For C#** (replace the existing Program class):
 
     ```csharp
 
@@ -436,13 +472,32 @@ Use the following steps to complete this section of the exercise:
 
     ```
 
+    **Or for Python** (replace all of the code in Program.py):
+
+    ```python
+    import random
+
+
+    def main():
+        print("Generate equations for addition and subtraction:")
+        for i in range(5):
+            num1 = random.Random().randint(1, 100)
+            num2 = random.Random().randint(1, 100)
+            print(f"{num1} + {num2} = {num1 + num2}")
+            print(f"{num1} - {num2} = {num1 - num2}")
+
+
+    if __name__ == "__main__":
+        main()
+    ```
+
 1. In the code editor, select the variable name **num1**.
 
 1. To change the variable name, type **position1**
 
 1. Look for the next edit suggestions.
 
-    You should see next edit suggestions to update the variable name **num1** to **position1** on the other lines of code in the Main method. You may also see next edit suggestions to change the **num2** variable name to **position2**. The suggestions may not appear on all lines at once. Instead, they may appear one at a time as you make changes to the code.
+    You should see next edit suggestions to update the variable name **num1** to **position1** on the other lines of code in the Main method (or the `main` function in Python). You may also see next edit suggestions to change the **num2** variable name to **position2**. The suggestions may not appear on all lines at once. Instead, they may appear one at a time as you make changes to the code.
 
 1. Look for an arrow indicator in the left gutter of the editor.
 
@@ -460,15 +515,15 @@ Smart Actions are a set of predefined actions that are available from the Copilo
 
 Use the following steps to complete this section of the exercise:
 
-1. Ensure that you have the Program.cs file open in the code editor.
+1. Ensure that you have the Program.cs (or Program.py) file open in the code editor.
 
-1. In the code editor, select the Main method, right-click the selected code, and then select **Explain**.
+1. In the code editor, select the Main method (or the `main` function in Python), right-click the selected code, and then select **Explain**.
 
 1. Take a minute to consider the results of the smart action.
 
     Notice that the Explain smart action constructs a prompt that's based on the code selection and submits the prompt in the Chat view.
 
-    The explanation includes a detailed description of the selected code, and may include suggested updates. For example, the explanation may include a suggestion to update the use of the `Random` class.
+    The explanation includes a detailed description of the selected code, and may include suggested updates. For example, the explanation may include a suggestion to update the use of the `Random` class (or `random.Random` in Python).
 
     The Explain smart action isn't designed as a code review tool. You could make updates based on its suggestions, but there is another option. The **Review** smart action.
 
@@ -480,7 +535,7 @@ Use the following steps to complete this section of the exercise:
 
 1. Review the suggested updates provided by the Review smart action.
 
-    The Review smart action should recommend a single instance of the `Random` class that's reused across loop iterations, which is a best practice for generating random numbers in .NET. It may also suggest improved variable names that replace `position1` and `position2`, since the current names might not be descriptive in the current context.
+    The Review smart action should recommend a single instance of the `Random` class that's reused across loop iterations, which is a best practice for generating random numbers in .NET. For Python, it should recommend creating a single `random.Random` instance outside the loop, or using the `random.randint` module function. It may also suggest improved variable names that replace `position1` and `position2`, since the current names might not be descriptive in the current context.
 
 ## Summary
 

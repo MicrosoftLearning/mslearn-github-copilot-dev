@@ -23,7 +23,7 @@ This exercise should take approximately **20** minutes to complete.
 Your lab environment MUST include the following resources:
 
 - Git 2.48 or later.
-- The .NET SDK version 9.0 or later.
+- The .NET SDK version 10.0 or later.
 - Access to a GitHub account with GitHub Copilot enabled.
 - Visual Studio Code (version 1.116 or later) with the C# Dev Kit extension.
 
@@ -65,7 +65,7 @@ Your colleague has developed an initial version of the library application and m
 
 Use the following steps to set up the library application:
 
-> **NOTE**: If you already cloned the `mslearn-github-copilot-dev` repository for a previous exercise, skip the cloning steps below. Open the cloned repository in Visual Studio Code and continue with the verification step.
+> **NOTE**: If you already cloned the `mslearn-github-copilot-dev` repository for a previous exercise, skip the cloning steps below and continue with the step that opens the exercise folder.
 
 1. Open a new Visual Studio Code window.
 
@@ -77,9 +77,13 @@ Use the following steps to set up the library application:
 
 1. When the file selection dialog appears, create a new folder in a convenient location to hold the repository (for example, `learn-github-copilot`), select it, and then click **Select as Repository Destination**.
 
-1. After the clone completes, select **Open** to open the cloned repository in Visual Studio Code.
+1. After the clone completes, open the exercise folder as your workspace.
 
-1. In the Visual Studio Code Explorer view, navigate to the `LabFiles\02-analyze-document-code\AccelerateDevGHCopilot` folder and verify the following solution structure:
+    Select **File** > **Open Folder**, browse to the `LabFiles\02-analyze-document-code\AccelerateDevGHCopilot` folder inside the folder where you cloned the repository, and then select **Select Folder**.
+
+    > **IMPORTANT**: Open the **AccelerateDevGHCopilot** folder as your workspace, not the root of the cloned repository. The repository contains the project files for several exercises, and many of them use the same file names. When the repository root is your workspace, prompts that use **#codebase** can return results from other exercises, and test tools can discover tests from other exercises.
+
+1. In the Visual Studio Code Explorer view, verify the following solution structure:
 
     - AccelerateDevGHCopilot\
         - src\
@@ -91,7 +95,7 @@ Use the following steps to set up the library application:
 
 1. Ensure that the solution builds successfully.
 
-    For example, in the Explorer view, right-click **LabFiles\02-analyze-document-code\AccelerateDevGHCopilot\src\Library.Console\Library.Console.csproj**, and then select **Build**.
+    For example, in the Explorer view, right-click **src\Library.Console\Library.Console.csproj**, and then select **Build**.
 
     You may see some Warnings, but there shouldn't be any Errors reported.
 
@@ -260,7 +264,12 @@ Use the following steps to complete this section of the exercise:
 
 1. At the "Input Options" prompt, type **q** and then press Enter.
 
-1. Stop the debug session.
+1. Verify that the application exits and the debug session ends. If the debug session is still running, stop it.
+
+    > **TIP**: Running the application updates the sample data in Loans.json, for example when you return a book. If you run the application again, the results might not match the steps in this exercise. To restore the original sample data:
+    >
+    > - If you ran the application using the debugger, delete the **src\Library.Console\bin** folder, and then build the solution again. The debugger uses a copy of the JSON files in the **bin\Debug\net10.0\Json** folder.
+    > - If you ran the application using `dotnet run` from the **src\Library.Console** folder, run `git checkout -- src/Library.Console/Json` in a terminal from the **AccelerateDevGHCopilot** folder.
 
 ## Create the project documentation for the README file
 

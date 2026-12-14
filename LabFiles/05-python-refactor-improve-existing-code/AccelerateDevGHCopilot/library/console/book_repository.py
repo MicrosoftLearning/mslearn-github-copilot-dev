@@ -1,8 +1,8 @@
 class BookRepository:
     def __init__(self, json_data):
-        self.books = json_data.get('books', [])
-        self.authors = json_data.get('authors', [])
-        self.book_items = json_data.get('book_items', [])
+        self.books = json_data.books
+        self.authors = json_data.authors
+        self.book_items = json_data.book_items
 
     def get_book_by_title(self, title):
         for book in self.books:
@@ -12,9 +12,9 @@ class BookRepository:
 
 class BookItemRepository:
     def __init__(self, json_data):
-        self.books = json_data.get('books', [])
-        self.authors = json_data.get('authors', [])
-        self.book_items = json_data.get('book_items', [])
+        self.books = json_data.books
+        self.authors = json_data.authors
+        self.book_items = json_data.book_items
 
     def get_book_by_title(self, title):
         for book in self.books:

@@ -77,7 +77,7 @@ Your colleague has developed an initial version of the library application and m
 
 Use the following steps to set up the library application:
 
-> **NOTE**: If you already cloned the `mslearn-github-copilot-dev` repository for a previous exercise, skip the cloning steps below. Open the cloned repository in Visual Studio Code and continue with the verification step.
+> **NOTE**: If you already cloned the `mslearn-github-copilot-dev` repository for a previous exercise, skip the cloning steps below and continue with the step that opens the exercise folder.
 
 1. Open a new Visual Studio Code window.
 
@@ -89,9 +89,13 @@ Use the following steps to set up the library application:
 
 1. When the file selection dialog appears, create a new folder in a convenient location to hold the repository (for example, `learn-github-copilot`), select it, and then click **Select as Repository Destination**.
 
-1. After the clone completes, select **Open** to open the cloned repository in Visual Studio Code.
+1. After the clone completes, open the exercise folder as your workspace.
 
-1. In the Visual Studio Code Explorer view, navigate to the `LabFiles/02-python-analyze-document-code/AccelerateDevGHCopilot` folder and verify the following project structure:
+    Select **File** > **Open Folder**, browse to the `LabFiles/02-python-analyze-document-code/AccelerateDevGHCopilot` folder inside the folder where you cloned the repository, and then select **Select Folder**.
+
+    > **IMPORTANT**: Open the **AccelerateDevGHCopilot** folder as your workspace, not the root of the cloned repository. The repository contains the project files for several exercises, and many of them use the same file names. When the repository root is your workspace, prompts that use **#codebase** can return results from other exercises, and test tools can discover tests from other exercises.
+
+1. In the Visual Studio Code Explorer view, verify the following project structure:
 
     - AccelerateDevGHCopilot/library
         ├── application_core
@@ -101,7 +105,7 @@ Use the following steps to set up the library application:
 
 1. Ensure that the application runs successfully.
 
-    For example, open a terminal in Visual Studio Code, navigate to the **LabFiles/02-python-analyze-document-code/AccelerateDevGHCopilot/library** directory, and run the following command:
+    For example, open a terminal in Visual Studio Code, navigate to the **library** directory (for example, run `cd library`), and run the following command:
 
     ```bash
     python -m unittest discover tests
@@ -162,7 +166,7 @@ Use the following steps to complete this section of the exercise:
 
 1. Locate and then open the **console_app.py** file.
 
-    The **console_app.py** file is located in the **application _core\console** folder.
+    The **console_app.py** file is located in the **library/console** folder.
 
 1. Take a moment to review the code file.
 
@@ -171,10 +175,10 @@ Use the following steps to complete this section of the exercise:
     For example, enter the following prompt in the Chat view:
 
     ```plaintext
-    @workspace #usages How is the ConsoleApp class used?
+    #codebase How is the ConsoleApp class used?
     ```
 
-    Use chat variables, such as **#usages**, to include specific context in your prompt. To see a list of the chat variables, type **#** in the chat prompt box.
+    Use chat variables, such as **#codebase**, to include specific context in your prompt. To see a list of the chat variables, type **#** in the chat prompt box.
 
     > **NOTE**: GitHub Copilot considers your chat history and the code files you have open in Visual Studio Code when constructing a context for your prompt and generating a response.
 
@@ -182,14 +186,14 @@ Use the following steps to complete this section of the exercise:
 
     You should see a response that the describes where the **ConsoleApp** class is defined and how it's used in the codebase. The **console_app.py** and **main.py** files are referenced in the response, along with line numbers
 
-1. Open the **main.py** file from the root of the **application _core\console** folder and examine the code.
+1. Open the **main.py** file from the **library/console** folder and examine the code.
 
 1. Enter a prompt in the Chat view that generates an explanation of the **main.py** file.
 
     For example, enter the following prompt in the Chat view:
 
     ```plaintext
-    @workspace /explain Explain the main.py file
+    /explain #codebase Explain the main.py file
     ```
 
     Use Slash commands, such as **/explain**, to avoid writing complex prompts for common scenarios. To see a list of all available slash commands, type **/** in the chat prompt box. Available slash commands may vary, depending on your environment and the context of your chat.
@@ -208,7 +212,7 @@ Opening files in the code editor is one way to establish context, but you can al
 
 Use the following steps to complete this section of the exercise:
 
-1. Expand the **Infrastructure** folder.
+1. Expand the **library/infrastructure** folder.
 
 1. Use a drag-and-drop operation to add the following files from the Explorer view to the Chat context: **json_data.py**, **json_loan_repository.py**, and **json_patron_repository.py**.
 
@@ -223,7 +227,7 @@ Use the following steps to complete this section of the exercise:
     For example, enter the following prompt in the Chat view:
 
     ```plaintext
-    @workspace /explain Explain how the data access classes work
+    /explain how the data access classes work
     ```
 
 1. Take a couple minutes to read through the response.
@@ -232,7 +236,7 @@ Use the following steps to complete this section of the exercise:
 
 1. Take a minute to examine the JSON data files that are used to simulate library records.
 
-    The JSON data files are located in the **infrastructure/json** folder.
+    The JSON data files are located in the **library/infrastructure/Json** folder.
 
     The data files use ID properties to link entities. For example, a **loan** object has a **patron_id** property that links to a **patron** object with the same ID. The JSON files contain data for authors, books, book items, patrons, and loans.
 
@@ -246,7 +250,9 @@ Use the following steps to complete this section of the exercise:
 
 1. Ensure that you have the **Explorer** view open.
 
-1. To run the application in Visual Studio Code using Python, open **console/main.py** in the editor, press **CTRL+Shift+D** to open the Run and Debug panel, choose **Python: Current File** or another debug configuration, and then **F5** to start debugging.
+1. To run the application in Visual Studio Code using Python, open **library/console/main.py** in the editor, and then press **F5** (or select **Run** > **Start Debugging**). If you're prompted to select a debugger, select **Python Debugger**, and then select **Python File**.
+
+    The application runs in the integrated terminal. You can also run the application without the debugger by running `python console/main.py` from the **library** folder.
 
     The following steps guide you through a simple use case.
 
@@ -254,7 +260,7 @@ Use the following steps to complete this section of the exercise:
 
     You should see a list of patrons that match the search query.
 
-    > **NOTE**: The application uses a case-sensitive search process.
+    > **NOTE**: The patron search isn't case-sensitive, and it matches any part of the patron's name.
 
 1. At the "Input Options" prompt, type **2** and then press Enter.
 
@@ -286,7 +292,13 @@ Use the following steps to complete this section of the exercise:
 
 1. At the "Input Options" prompt, type **q** and then press Enter.
 
-1. Stop the debug session.
+1. Verify that the application exits and the debug session ends. If the debug session is still running, stop it.
+
+    > **TIP**: Running the application updates the sample data in **library/infrastructure/Json/Loans.json**, for example when you return a book. If you run the application again, the results might not match the steps in this exercise. To restore the original sample data, run the following command in a terminal from the **AccelerateDevGHCopilot** folder:
+    >
+    > ```bash
+    > git checkout -- library/infrastructure/Json
+    > ```
 
 ## Create the project documentation for the README file
 
@@ -312,12 +324,12 @@ Use the following steps to complete this section of the exercise:
 1. To generate project documentation for your README file, enter the following prompt:
 
     ```plaintext
-    @workspace Generate the contents of a README.md file for a code repository. 
+    #codebase Generate the contents of a README.md file for a code repository.
     Use "Library App" as the project title. The README file should include the 
     following sections: Description, Project Structure, Key Classes and Interfaces, 
     Usage, License. Format all sections as raw markdown. Use a bullet list with 
-    indents to represent the project structure. Do not include ".gitignore", ".
-    pyc", or the ".github", "__pycache__" folders.
+    indents to represent the project structure. Do not include ".gitignore", ".pyc" files,
+    or the ".github" and "__pycache__" folders.
     ```
 
     > **NOTE**: Using multiple prompts, one for each section of the README file would produce more detailed results. A single prompt is used in this exercise to simplify the process.

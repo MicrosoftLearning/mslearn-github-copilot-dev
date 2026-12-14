@@ -23,7 +23,7 @@ This exercise should take approximately **30** minutes to complete.
 Your lab environment MUST include the following resources:
 
 - Git 2.48 or later.
-- The .NET SDK version 9.0 or later.
+- The .NET SDK version 10.0 or later.
 - Access to a GitHub account with GitHub Copilot enabled.
 - Visual Studio Code (version 1.116 or later) with the C# Dev Kit extension.
 
@@ -76,7 +76,7 @@ You need to clone the training repository and then open the library solution in 
 
 Use the following steps to set up the library application:
 
-> **NOTE**: If you already cloned the `mslearn-github-copilot-dev` repository for a previous exercise, skip the cloning steps below. Open the cloned repository in Visual Studio Code and continue with the verification step.
+> **NOTE**: If you already cloned the `mslearn-github-copilot-dev` repository for a previous exercise, skip the cloning steps below and continue with the step that opens the exercise folder.
 
 1. Open a new Visual Studio Code window.
 
@@ -88,9 +88,13 @@ Use the following steps to set up the library application:
 
 1. When the file selection dialog appears, create a new folder in a convenient location to hold the repository (for example, `learn-github-copilot`), select it, and then click **Select as Repository Destination**.
 
-1. After the clone completes, select **Open** to open the cloned repository in Visual Studio Code.
+1. After the clone completes, open the exercise folder as your workspace.
 
-1. In the Visual Studio Code Explorer view, navigate to the `LabFiles\05-refactor-improve-existing-code\AccelerateDevGHCopilot` folder and verify the following solution structure:
+    Select **File** > **Open Folder**, browse to the `LabFiles\05-refactor-improve-existing-code\AccelerateDevGHCopilot` folder inside the folder where you cloned the repository, and then select **Select Folder**.
+
+    > **IMPORTANT**: Open the **AccelerateDevGHCopilot** folder as your workspace, not the root of the cloned repository. The repository contains the project files for several exercises, and many of them use the same file names. When the repository root is your workspace, prompts that use **#codebase** can return results from other exercises, and test tools can discover tests from other exercises.
+
+1. In the Visual Studio Code Explorer view, verify the following solution structure:
 
     - AccelerateDevGHCopilot\
         - src\
@@ -102,7 +106,7 @@ Use the following steps to set up the library application:
 
 1. Ensure that the solution builds successfully.
 
-    For example, in the Explorer view, right-click **LabFiles\05-refactor-improve-existing-code\AccelerateDevGHCopilot\src\Library.Console\Library.Console.csproj**, and then select **Build**.
+    For example, in the Explorer view, right-click **src\Library.Console\Library.Console.csproj**, and then select **Build**.
 
     You'll see some Warnings, but there shouldn't be any Errors reported.
 
@@ -1024,7 +1028,7 @@ Use the following steps to complete this section of the exercise:
 
 Now that you've refactored the code, it's time to build and run the application to ensure that everything is working correctly. You'll also test the application to ensure that the refactored code is functioning as expected.
 
-1. To clean the solution, right-click **AccelerateAppDevGitHubCopilot**, and then select **Clean**.
+1. To clean the solution, in the Solution Explorer view, right-click the **AccelerateDevGHCopilot** solution, and then select **Clean**.
 
     This action removes any build artifacts from the previous build. Cleaning the solution will effectively reset the JSON data files to their original values (in the output directory).
 
@@ -1074,7 +1078,7 @@ Now that you've refactored the code, it's time to build and run the application 
 
 1. At the "Input Options" prompt, type **q** and then press Enter.
 
-1. Stop the debug session.
+1. Verify that the application exits and the debug session ends. If the debug session is still running, stop it.
 
 ## Summary
 

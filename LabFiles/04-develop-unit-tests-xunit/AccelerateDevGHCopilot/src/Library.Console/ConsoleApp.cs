@@ -47,6 +47,8 @@ public class ConsoleApp
                 case ConsoleState.LoanDetails:
                     _currentState = await LoanDetails();
                     break;
+                case ConsoleState.Quit:
+                    return;
             }
         }
     }
