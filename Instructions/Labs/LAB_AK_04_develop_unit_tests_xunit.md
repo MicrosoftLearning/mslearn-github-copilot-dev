@@ -23,7 +23,7 @@ This exercise should take approximately **25** minutes to complete.
 Your lab environment MUST include the following resources:
 
 - Git 2.48 or later.
-- The .NET SDK version 9.0 or later.
+- The .NET SDK version 10.0 or later.
 - Access to a GitHub account with GitHub Copilot enabled.
 - Visual Studio Code (version 1.116 or later) with the C# Dev Kit extension.
 
@@ -67,7 +67,7 @@ You need to clone the training repository and then open the library solution in 
 
 Use the following steps to set up the library application:
 
-> **NOTE**: If you already cloned the `mslearn-github-copilot-dev` repository for a previous exercise, skip the cloning steps below. Open the cloned repository in Visual Studio Code and continue with the verification step.
+> **NOTE**: If you already cloned the `mslearn-github-copilot-dev` repository for a previous exercise, skip the cloning steps below and continue with the step that opens the exercise folder.
 
 1. Open a new Visual Studio Code window.
 
@@ -79,9 +79,13 @@ Use the following steps to set up the library application:
 
 1. When the file selection dialog appears, create a new folder in a convenient location to hold the repository (for example, `learn-github-copilot`), select it, and then click **Select as Repository Destination**.
 
-1. After the clone completes, select **Open** to open the cloned repository in Visual Studio Code.
+1. After the clone completes, open the exercise folder as your workspace.
 
-1. In the Visual Studio Code Explorer view, navigate to the `LabFiles\04-develop-unit-tests-xunit\AccelerateDevGHCopilot` folder and verify the following solution structure:
+    Select **File** > **Open Folder**, browse to the `LabFiles\04-develop-unit-tests-xunit\AccelerateDevGHCopilot` folder inside the folder where you cloned the repository, and then select **Select Folder**.
+
+    > **IMPORTANT**: Open the **AccelerateDevGHCopilot** folder as your workspace, not the root of the cloned repository. The repository contains the project files for several exercises, and many of them use the same file names. When the repository root is your workspace, prompts that use **#codebase** can return results from other exercises, and test tools can discover tests from other exercises.
+
+1. In the Visual Studio Code Explorer view, verify the following solution structure:
 
     - AccelerateDevGHCopilot\
         - src\
@@ -93,7 +97,7 @@ Use the following steps to set up the library application:
 
 1. Ensure that the solution builds successfully.
 
-    For example, in the Explorer view, right-click **LabFiles\04-develop-unit-tests-xunit\AccelerateDevGHCopilot\src\Library.Console\Library.Console.csproj**, and then select **Build**.
+    For example, in the Explorer view, right-click **src\Library.Console\Library.Console.csproj**, and then select **Build**.
 
     You'll see some Warnings, but there shouldn't be any Errors reported.
 
@@ -634,7 +638,9 @@ Use the following steps to complete this section of the exercise:
 
     If the **Loan** class isn't recognized in your code, ensure that you have a **using Library.ApplicationCore.Entities;** statement at the top of the GetLoan.cs file. The **Loan** class is located in the **Library.ApplicationCore.Entities** namespace.
 
-1. Build the **AccelerateDevGitHubCopilot** solution to ensure there are no errors.
+1. Build the **AccelerateDevGHCopilot** solution to ensure there are no errors.
+
+    For example, in the Solution Explorer view, right-click the **AccelerateDevGHCopilot** solution, and then select **Build**. You can also run `dotnet build` in a terminal from the **AccelerateDevGHCopilot** folder.
 
 1. Use GitHub Copilot's ghost text suggestion feature to create a test for the case where the loan ID isn't found.
 
@@ -720,7 +726,7 @@ Use the following steps to complete this section of the exercise:
 
 1. Build the solution and ensure that there are no errors.
 
-    Right-click **AccelerateDevGitHubCopilot** and then select **Build**.
+    In the Solution Explorer view, right-click the **AccelerateDevGHCopilot** solution, and then select **Build**.
 
 1. Notice the "green play button" to the left of the test methods.
 

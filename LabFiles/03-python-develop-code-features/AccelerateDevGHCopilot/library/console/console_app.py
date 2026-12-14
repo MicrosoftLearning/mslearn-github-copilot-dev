@@ -4,6 +4,7 @@ from application_core.interfaces.ipatron_repository import IPatronRepository
 from application_core.interfaces.iloan_repository import ILoanRepository
 from application_core.interfaces.iloan_service import ILoanService
 from application_core.interfaces.ipatron_service import IPatronService
+from application_core.enums.loan_return_status import LoanReturnStatus
 
 class ConsoleApp:
     def __init__(
@@ -184,7 +185,8 @@ class ConsoleApp:
             return ConsoleState.PATRON_SEARCH
         elif selection == 'r' and not getattr(loan, 'return_date', None):
             status = self._loan_service.return_loan(loan.id)
-            print("Book was successfully returned.")
+            if status == LoanReturnStatus.SUCCESS:
+                print("Book was successfully returned.")
             print(status)
             self.selected_loan_details = self._loan_repository.get_loan(loan.id)
             return ConsoleState.LOAN_DETAILS
@@ -196,23 +198,3 @@ class ConsoleApp:
         else:
             print("Invalid input.")
             return ConsoleState.LOAN_DETAILS
-
-from application_core.services.loan_service import LoanService
-from application_core.services.patron_service import PatronService
-from infrastructure.json_data import JsonData
-from infrastructure.json_loan_repository import JsonLoanRepository
-from infrastructure.json_patron_repository import JsonPatronRepository
-from console.console_app import ConsoleApp
-
-def main():
-    json_data = JsonData()
-    patron_repo = JsonPatronRepository(json_data)
-    loan_repo = JsonLoanRepository(json_data)
-    loan_service = LoanService(loan_repo)
-    patron_service = PatronService(patron_repo)
-
-    app = ConsoleApp(
-        loan_service=loan_service,
-        patron_service=patron_service
-    )
-    app.run()

@@ -19,7 +19,9 @@ Complete the following steps to enable GitHub Copilot in Visual Studio Code:
 
 1. Ensure that the latest version of Visual Studio Code is installed.
 
-    To check to updates, select **Manage** (the gear icon) in the lower left corner of the Visual Studio Code window, and then select **Check for Updates**.
+    The exercises require Visual Studio Code version 1.116 or later. Starting with version 1.116, GitHub Copilot is built into Visual Studio Code, so you don't need to install a separate extension.
+
+    To check for updates, select **Manage** (the gear icon) in the lower left corner of the Visual Studio Code window, and then select **Check for Updates**.
 
 1. On the Visual Studio Code Status Bar, to activate GitHub Copilot, hover the mouse pointer over the Copilot icon, and then select **Set up Copilot**.
 
@@ -35,8 +37,12 @@ Complete the following steps to enable GitHub Copilot in Visual Studio Code:
 
     You'll be directed back to Visual Studio Code when the authentication/authorization process is complete.
 
-1. To verify that GitHub Copilot is activated, open Visual Studio Code's **Extensions** view.
+1. To verify that GitHub Copilot is activated, open the Chat view.
 
-    You should see the GitHub Copilot and GitHub Copilot Chat extensions listed in the **Installed** section of the Extensions view.
+    To open the Chat view, select **View** > **Chat**, or press **Ctrl+Alt+I**.
 
-    ![Screenshot showing GitHub Copilot the Visual Studio Code Extensions view.](./Media/m00-github-copilot-extensions-vscode.png)
+1. In the Chat view, enter a short prompt such as `Hello`, and then submit the prompt.
+
+    GitHub Copilot is activated when you receive a response. You can also hover the mouse pointer over the Copilot icon on the Status Bar to see your Copilot status and usage.
+
+    > **NOTE**: Because GitHub Copilot is built into Visual Studio Code version 1.116 and later, it might not appear in the **Installed** section of the Extensions view. Use the Chat view to verify that Copilot is working.

@@ -23,7 +23,7 @@ This exercise should take approximately **30** minutes to complete.
 Your lab environment MUST include the following resources:
 
 - Git 2.48 or later.
-- The .NET SDK version 9.0 or later.
+- The .NET SDK version 10.0 or later.
 - Access to a GitHub account with GitHub Copilot enabled.
 - Visual Studio Code (version 1.116 or later) with the C# Dev Kit extension.
 
@@ -98,7 +98,7 @@ You need to clone the training repository and then open the library solution in 
 
 Use the following steps to set up the library application:
 
-> **NOTE**: If you already cloned the `mslearn-github-copilot-dev` repository for a previous exercise, skip the cloning steps below. Open the cloned repository in Visual Studio Code and continue with the verification step.
+> **NOTE**: If you already cloned the `mslearn-github-copilot-dev` repository for a previous exercise, skip the cloning steps below. Open the cloned repository in Visual Studio Code and continue with the step that copies the exercise project.
 
 1. Open a new Visual Studio Code window.
 
@@ -112,7 +112,33 @@ Use the following steps to set up the library application:
 
 1. After the clone completes, select **Open** to open the cloned repository in Visual Studio Code.
 
-1. In the Visual Studio Code Explorer view, navigate to the `LabFiles\03-develop-code-features\AccelerateDevGHCopilot` folder and verify the following solution structure:
+1. Copy the exercise project to a new folder outside the cloned repository.
+
+    In this exercise, you publish the library application to a new GitHub repository in your own GitHub account. The cloned training repository is already connected to the MicrosoftLearning repository on GitHub, and you can't push changes to that repository. Copying the project to a folder outside the cloned repository lets you publish the project as a new repository.
+
+    To copy the project, open a terminal in Visual Studio Code (select **Terminal** > **New Terminal**). The terminal opens in the root folder of the cloned repository. Run the command for your operating system:
+
+    **Windows (PowerShell):**
+
+    ```powershell
+    Copy-Item -Path .\LabFiles\03-develop-code-features\AccelerateDevGHCopilot -Destination $HOME\AccelerateDevGHCopilot -Recurse
+    ```
+
+    **macOS or Linux:**
+
+    ```bash
+    cp -R LabFiles/03-develop-code-features/AccelerateDevGHCopilot ~/AccelerateDevGHCopilot
+    ```
+
+    > **NOTE**: If an **AccelerateDevGHCopilot** folder already exists in your home folder from a previous attempt, delete or rename that folder before you run the command.
+
+1. Open the copied project folder as your workspace.
+
+    Select **File** > **Open Folder**, browse to the **AccelerateDevGHCopilot** folder in your home folder, and then select **Select Folder**.
+
+    > **IMPORTANT**: Open the copy in your home folder, not the folder inside the cloned repository. The copy isn't connected to the training repository, which lets you publish it to your own GitHub account later in this exercise.
+
+1. In the Visual Studio Code Explorer view, verify the following solution structure:
 
     - AccelerateDevGHCopilot\
         - src\
@@ -124,7 +150,7 @@ Use the following steps to set up the library application:
 
 1. Ensure that the solution builds successfully.
 
-    For example, in the Explorer view, right-click **LabFiles\03-develop-code-features\AccelerateDevGHCopilot\src\Library.Console\Library.Console.csproj**, and then select **Build**.
+    For example, in the Explorer view, right-click **src\Library.Console\Library.Console.csproj**, and then select **Build**.
 
     You'll see some Warnings, but there shouldn't be any Errors reported.
 
@@ -792,6 +818,8 @@ Manual testing can be used to verify that the new feature works as expected. Usi
 
 Use the following steps to complete this section of the exercise:
 
+> **NOTE**: These steps assume the original sample data. If you returned or extended book loans while running the application earlier, restore the sample data first. Delete the **src\Library.Console\bin** folder, and then build the solution again. If you used `dotnet run` from the **src\Library.Console** folder, run `git checkout -- src/Library.Console/Json` from the **AccelerateDevGHCopilot** folder instead.
+
 1. To run the application, right-click **Library.Console**, select **Debug**, and then select **Start New Instance**.
 
 1. When prompted for a patron name, type **One** and then press Enter.
@@ -812,7 +840,7 @@ Use the following steps to complete this section of the exercise:
 
 1. Type **Book One** and then press Enter.
 
-    In the original data that you downloaded, **Book One** is currently on loan to **Patron Forty-Nine**, so it shouldn't be available.
+    In the original sample data, **Book One** is currently on loan to **Patron Forty-Nine**, so it shouldn't be available.
 
 1. Verify that the application displays a message indicating that the book is on loan to another patron.
 
@@ -824,15 +852,15 @@ Use the following steps to complete this section of the exercise:
 
 1. At the "Input Options" prompt, type **q** and then press Enter.
 
-1. Stop the debug session.
+    The application exits and the debug session ends.
 
 1. Use the Explorer view to locate and then open the **Loans.json** file.
 
     The Loans.json file is used to track the loan status of each book. You can use the Loans.json file to verify that the availability status for Book One and Book Nineteen is correct.
 
-    The updated Loans.json file should be located in either the **Library.Console\bin\Debug\net8.0\Json** folder or **Library.Console\Json** folder.
+    The updated Loans.json file should be located in either the **Library.Console\bin\Debug\net10.0\Json** folder or **Library.Console\Json** folder.
 
-    - If you're using the Visual Studio Code debugger to run the app, the updated Loans.json file should be located in the **Library.Console\bin\Debug\net8.0\Json** folder.
+    - If you're using the Visual Studio Code debugger to run the app, the updated Loans.json file should be located in the **Library.Console\bin\Debug\net10.0\Json** folder.
 
     - If you're using a **dotnet run** command from the **AccelerateDevGHCopilot\src\Library.Console** folder to run the app, the updated Loans.json file should be located in the **Library.Console\Json** folder.
 

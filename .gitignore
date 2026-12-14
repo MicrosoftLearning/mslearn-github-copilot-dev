@@ -46,6 +46,8 @@ x64/
 *.vspscc
 *.vssscc
 *.sln
+# Keep the lab solution files
+!LabFiles/**/AccelerateDevGHCopilot.sln
 .builds
 
 # Visual C++ cache files

@@ -16,7 +16,7 @@ GitHub Copilot can be used to evaluate your entire codebase and suggest updates 
 
 This exercise should take approximately **30** minutes to complete.
 
-> **IMPORTANT**: To complete this exercise, you must provide your own GitHub account and GitHub Copilot subscription. If you don't have a GitHub account, you can <a href="https://go.microsoft.com/fwlink/?linkid=2320148" target="_blank">sign up</a> for a free individual account and use a GitHub Copilot Free plan to complete the exercise. If you have access to a GitHub Copilot Pro, GitHub Copilot Pro+, GitHub Copilot Business, or GitHub Copilot Enterprise subscription from within your lab environment, you can use your existing GitHub Copilot subscription to complete this exercise.
+> **IMPORTANT**: To complete this exercise, you must provide your own GitHub account and GitHub Copilot subscription. If you don't have a GitHub account, you can <a href="https://github.com/" target="_blank">sign up</a> for a free individual account and use a GitHub Copilot Free plan to complete the exercise. If you have access to a GitHub Copilot Pro, GitHub Copilot Pro+, GitHub Copilot Business, or GitHub Copilot Enterprise subscription from within your lab environment, you can use your existing GitHub Copilot subscription to complete this exercise.
 
 ## Before you start
 
@@ -24,6 +24,7 @@ Your lab environment MUST include the following resources:
 
 - Git 2.48 or later.
 - Python 3.10 or later
+- The pytest package for Python (to install pytest, run `python -m pip install pytest` in a terminal)
 - Access to a GitHub account with GitHub Copilot enabled.
 - Visual Studio Code (version 1.116 or later) with the Python Extension for VS Code installed
 
@@ -68,8 +69,8 @@ You handed off an initial version of the library application for review. The rev
 This exercise includes the following tasks:
 
 1. Set up the library application in Visual Studio Code.
-1. Analyze and refactor code using the Chat view in Ask and Edit modes.
-1. Refactor code using inline chat and the Chat view in Edit and Agent modes.
+1. Analyze and refactor code using the Chat view in Ask and Agent modes.
+1. Refactor code using inline chat and the Chat view in Agent mode.
 
 ## Set up the library application in Visual Studio Code
 
@@ -77,7 +78,7 @@ You need to clone the training repository and then open the library project in V
 
 Use the following steps to set up the library application:
 
-> **NOTE**: If you already cloned the `mslearn-github-copilot-dev` repository for a previous exercise, skip the cloning steps below. Open the cloned repository in Visual Studio Code and continue with the verification step.
+> **NOTE**: If you already cloned the `mslearn-github-copilot-dev` repository for a previous exercise, skip the cloning steps below and continue with the step that opens the exercise folder.
 
 1. Open a new Visual Studio Code window.
 
@@ -89,9 +90,13 @@ Use the following steps to set up the library application:
 
 1. When the file selection dialog appears, create a new folder in a convenient location to hold the repository (for example, `learn-github-copilot`), select it, and then click **Select as Repository Destination**.
 
-1. After the clone completes, select **Open** to open the cloned repository in Visual Studio Code.
+1. After the clone completes, open the exercise folder as your workspace.
 
-1. In the Visual Studio Code Explorer view, navigate to the `LabFiles/05-python-refactor-improve-existing-code/AccelerateDevGHCopilot` folder and verify the following project structure:
+    Select **File** > **Open Folder**, browse to the `LabFiles/05-python-refactor-improve-existing-code/AccelerateDevGHCopilot` folder inside the folder where you cloned the repository, and then select **Select Folder**.
+
+    > **IMPORTANT**: Open the **AccelerateDevGHCopilot** folder as your workspace, not the root of the cloned repository. The repository contains the project files for several exercises, and many of them use the same file names. When the repository root is your workspace, prompts that use **#codebase** can return results from other exercises, and test tools can discover tests from other exercises.
+
+1. In the Visual Studio Code Explorer view, verify the following project structure:
 
     - AccelerateDevGHCopilot/library
         ├── application_core
@@ -99,13 +104,15 @@ Use the following steps to set up the library application:
         ├── infrastructure
         └── tests
 
-1. Ensure that the initial code runs by tests successfully in the next section. Optionally, run the application if you're familiar with the previous labs from the **LabFiles/05-python-refactor-improve-existing-code/AccelerateDevGHCopilot/library** folder in the terminal using **`python console/main.py`**.
+1. Ensure that the initial code runs by tests successfully in the next section. Optionally, run the application if you're familiar with the previous labs from the **library** folder in the terminal using **`python console/main.py`**.
 
 ### Enable Pytest
 
 Compared to Unittest, Pytest some advantages such as concise syntax, features like fixtures and parameterization, and better failure reporting. Pytest makes tests easier to write and maintain and Pytest runs Unittest test cases.
 
-1. Pytest is enabled from the install of the <a href="https://marketplace.visualstudio.com/items?itemName=ms-python.python" target="_blank">Visual Studio Microsoft Python extension</a>, install if needed.
+1. Ensure that pytest is installed in the Python environment that Visual Studio Code uses.
+
+    The <a href="https://marketplace.visualstudio.com/items?itemName=ms-python.python" target="_blank">Python extension for Visual Studio Code</a> provides the test integration, but it doesn't install pytest. The starter tests for this exercise import pytest, so the tests fail if pytest isn't installed. To install pytest, run `python -m pip install pytest` in a terminal.
 
 1. Select the flask icon  ![Screenshot showing the test flask icon.](./Media/m04-pytest-flask-py.png) on the toolbar once tests are discovered. If the icon isn't present review the previous instructions
 
@@ -120,32 +127,32 @@ Compared to Unittest, Pytest some advantages such as concise syntax, features li
 
 1. Select Pytest from the options.
 
-1. Choose the (`library\`) folder containing your test code.
+1. Choose the **library** folder, which contains your test code.
 
 1. Select the play icon to run tests.
     ![Screenshot showing the pytest results.](./Media/m04-pytest-configure-results-py.png)
 
-1. Optionally, run the ptytest command from the `library` path in the Terminal:
+1. Optionally, run pytest from the **library** folder in the terminal:
 
     ```plaintext
-    pytest -v
+    python -m pytest -v
     ```
 
-## Analyze and refactor code using the Chat view in Ask and Edit mode
+## Analyze and refactor code using the Chat view in Ask and Agent mode
 
 Reflection is a powerful coding feature that allows you to inspect and manipulate objects at runtime. However, reflection can be slow and there are potential security risks associated with reflection that should be considered.
 
 You need to:
 
 1. Analyze your workspace and investigate how to address your assigned task.
-1. Refactor the the use of Python Enum into an enum_helper class to use static dictionaries instead of reflection and pythons built in Enum.
+1. Refactor the `ConsoleApp` class (**console/console_app.py**) to use dictionaries instead of reflection (`getattr`) and long `if/elif` chains.
 
 ### Analyze Enum use with the Chat view in Ask mode
 
-GitHub Copilot's Chat view has three modes: **Ask**, **Edit**, and **Agent**. Each mode is designed for different types of interactions with GitHub Copilot.
+GitHub Copilot's Chat view has three modes: **Ask**, **Plan**, and **Agent**. Each mode is designed for different types of interactions with GitHub Copilot.
 
 - **Ask**: Use this mode to ask GitHub Copilot questions about your codebase. You can ask GitHub Copilot to explain code, suggest changes, or provide information about the codebase.
-- **Edit**: Use this mode to edit selected code files. You can use GitHub Copilot to refactor code, add comments, or make other changes to your code.
+- **Plan**: Use this mode to plan code changes before implementing them. GitHub Copilot breaks a complex task into smaller steps that you can review before any code changes are made.
 - **Agent**: Use this mode to run GitHub Copilot as an agent. You can use GitHub Copilot to run commands, execute code, or perform other tasks in your workspace.
 
 In this section of the exercise, you use the Chat view in **Ask** mode to analyze your coding assignment.
@@ -177,7 +184,7 @@ Use the following steps to complete this section of the exercise:
 1. Review and then submit the following prompt:
 
     ```plaintext
-    @workspace Provide an explanation of how the current Python code can be improved with code refactoring to:
+    #codebase Provide an explanation of how the current Python code can be improved with code refactoring to:
     - avoid reflection
     - avoid repeated `if/elif`
     - make the code more explicit and efficient.
@@ -256,7 +263,7 @@ Use the following steps to complete this section of the exercise:
 1. Review and then submit the following prompt:
 
     ```plaintext
-    @workspace which Python files in this workspace use reflection or long `if/elif` chains?
+    #codebase Which Python files in this workspace use reflection or long `if/elif` chains?
     ```
 
     The response should tell you **console/console_app.py**  (`getattr`) and that **console/console_app.py** also uses long `if/elif` chains for command and input handling.
@@ -271,7 +278,7 @@ Use the following steps to complete this section of the exercise:
 
     ```plaintext
 
-    @workspace I need to refactor the `library\console\console_app.py` Python file to: Use dictionaries or switch expressions instead of reflection or long `if/elif` chains; Make mappings explicit for maintainability and efficiency; Use clear error handling for unknown cases; Provide refactored code to apply.
+    #codebase I need to refactor the `library\console\console_app.py` Python file to: Use dictionaries or switch expressions instead of reflection or long `if/elif` chains; Make mappings explicit for maintainability and efficiency; Use clear error handling for unknown cases; Provide refactored code to apply.
 
     ```
 
@@ -359,17 +366,17 @@ Use the following steps to complete this section of the exercise:
 
     The first two buttons copies code into the editor. The third button copies code to the clipboard. You **don't apply the edits** in this step.
 
-> **NOTE**: You could use the Ask mode to update the code. However, the Edit mode refactors your code directly within the code editor and provides more options for accepting updates.
+> **NOTE**: You could use the Ask mode to update the code. However, the Agent mode refactors your code directly within the code editor and provides more options for accepting updates.
 
-### Refactor the class ConsoleApp (console/console_app.py) file using the Chat view in Edit mode
+### Refactor the class ConsoleApp (console/console_app.py) file using the Chat view in Agent mode
 
-The Chat view's Edit mode is designed for editing code in your workspace. You can use the Edit mode to refactor code, add comments, or make other changes to your code.
+The Chat view's Agent mode can edit the code in your workspace directly. You can use the Agent mode to refactor code, add comments, or make other changes to your code.
 
-1. In the Chat view, select **Set Mode**, and then select **Edit**.
+1. In the Chat view, use the **Set Agent** dropdown to select **Agent** mode.
 
-    When prompted to start a new session in the Edit mode, select **Yes**.
+    In Agent mode, GitHub Copilot edits the files in your workspace directly. The code editor shows the suggested changes with **Keep** and **Undo** controls.
 
-    In **Edit** mode, GitHub Copilot displays responses as code update suggestions in code editor. The Edit mode is generally used when implementing a new feature, fixing a bug, or refactoring code.
+    > **IMPORTANT**: When you use the Chat view in agent mode, GitHub Copilot may make multiple premium requests to complete a single task.
 
 1. Add the console/console_app.py file to the Chat context:
 
@@ -377,11 +384,11 @@ The Chat view's Edit mode is designed for editing code in your workspace. You ca
 
     ```plaintext
 
-    @codebase I need to refactor the ConsoleApp class. Use static dictionaries to supply enum description attributes. Use dictionaries or switch expressions instead of reflection or long `if/elif` chains. Make mappings explicit for maintainability and efficiency. Use clear error handling for unknown cases.
+    #codebase I need to refactor the ConsoleApp class. Use static dictionaries to supply enum description attributes. Use dictionaries or switch expressions instead of reflection or long `if/elif` chains. Make mappings explicit for maintainability and efficiency. Use clear error handling for unknown cases.
 
     ```
 
-    The Edit mode agent response should propose updates in the `ConsoleApp` class and proved a response similar to the following:
+    The agent should propose updates in the `ConsoleApp` class and provide a response similar to the following:
 
     ```plaintext
     The ConsoleApp class has been refactored to use static dictionaries for enum descriptions, explicit dictionaries for state and input handling, and clear error handling for unknown cases, improving maintainability and efficiency.
@@ -441,14 +448,14 @@ By adopting Python’s **list comprehensions**, **generator expressions**, and *
 This section of the exercise includes the following tasks:
 
 - **Inline Chat: Generator expression refactoring**
-- **Edit Mode Chat:List list comprehensions and Python built-in methods refactoring**
+- **Agent Mode Chat: List comprehensions and Python built-in methods refactoring**
 - **Agent Mode: Built-in Functions Refactoring**
 
 ### Generator Expression refactoring using Inline Chat
 
-1. In the Explorer view, expand the **infrastructure/json_patron_repository.py** project, and then open the **json_loan_repository.py** file and examine the **`JsonLoanRepository` class**.
+1. In the Explorer view, expand the **library/infrastructure** folder, and then open the **json_patron_repository.py** file and examine the **`JsonPatronRepository` class**.
 
-1. To elect the **`JsonLoanRepository` class**, you highlight the entire class.
+1. To select the **`JsonPatronRepository` class**, highlight the entire class.
 
     ```python
 
@@ -573,7 +580,7 @@ This section of the exercise includes the following tasks:
 
 1. In the Explorer view, expand the **application_core\services\loan_service.py** project, and then open the **loan_service.py** file and examine the **`LoanService` class**.
 
-1. To elect the **`LoanService` class**, you highlight the entire class, examine the`checkout_book` method.
+1. To select the **`LoanService` class**, highlight the entire class, and then examine the `checkout_book` method.
 
     ```python
 
@@ -683,31 +690,29 @@ This section of the exercise includes the following tasks:
 
     Refactoring to use generator expressions replaces manual iteration with concise, memory-efficient constructs that *work seamlessly with built-in functions* like `max()`, `any()`, and `sum()`. This not only reduces boilerplate code and potential errors but also improves performance, especially when processing large datasets, since generator expressions do not create intermediate lists in memory. Overall, these changes make the codebase more Pythonic, readable, and maintainable.
 
-### Refactor the JsonPatronRepository class using the Chat view in Edit mode
+### Refactor the JsonLoanRepository class using the Chat view in Agent mode
 
-The **JsonPatronRepository** class includes the following three methods:
+The **JsonLoanRepository** class includes the following methods that use manual `for` loops:
 
-- SearchPatrons: The SearchPatrons method is used to search for patrons by name. This method returns a sorted list of patrons.
-- GetPatron: The GetPatron method is used to retrieve a patron by ID. This method returns a populated patron object.
-- UpdatePatron: The UpdatePatron method is used to update a patron's information. This method updates the existing patron with the new data and saves the updated patrons collection.
+- get_loans_by_patron_id: The get_loans_by_patron_id method is used to find all loans for a patron. This method returns a list of loans.
+- get_overdue_loans: The get_overdue_loans method is used to find loans that are past their due date and haven't been returned.
+- sort_loans_by_due_date: The sort_loans_by_due_date method sorts the loans by due date by using a manual bubble sort.
 
-Each of the three methods uses a foreach loop to iterate over the patrons and find matches based on the search input or ID.
+Each of these methods iterates over the loans manually to find or order loans.
 
 Use the following steps to complete this section of the exercise:
 
 1. Open the **json_loan_repository.py** file.
 
-    The **JsonPatronRepository** class is designed to manage library patrons.
+    The **JsonLoanRepository** class is designed to manage library book loans.
 
-1. Take a minute to review some of the methods included in the **JsonPatronRepository** class.
-
-    The **SearchPatrons** method is designed to search for patrons by name.
+1. Take a minute to review some of the methods included in the **JsonLoanRepository** class.
 
     ```python
 
     #  ----code continues----   
     class JsonLoanRepository(ILoanRepository):
-        def **init**(self, json_data: JsonData):
+        def __init__(self, json_data: JsonData):
             self._json_data = json_data
     
         #  ----code continues----   
@@ -738,16 +743,16 @@ Use the following steps to complete this section of the exercise:
         #  ----code continues----  
     ```
 
-1. In the Chat view, select **Set Mode**, and then select **Edit**.
+1. In the Chat view, use the **Set Agent** dropdown to select **Agent** mode.
 
-    When prompted to start a new session in the Edit mode, select **Yes**.
+    In Agent mode, GitHub Copilot edits the files in your workspace directly. The code editor shows the suggested changes with **Keep** and **Undo** controls.
 
-    In **Edit** mode, GitHub Copilot displays responses as code update suggestions in code editor. The Edit mode is generally used when implementing a new feature, fixing a bug, or refactoring code.
+    > **IMPORTANT**: When you use the Chat view in agent mode, GitHub Copilot may make multiple premium requests to complete a single task.
 
 1. Enter the prompt
 
     ```plaintext
-    @codebase Refactor methods in the JsonLoanRepository class with for-loops to use list comprehensions 
+    #codebase Refactor methods in the JsonLoanRepository class with for-loops to use list comprehensions
     or Python built-in methods to improve code clarity, conciseness, and efficiency.
     ```
 
@@ -806,7 +811,7 @@ Use the following steps to complete this section of the exercise:
 
     ```
 
-    This prompt tells the agent to refactor the **JsonPatronRepository** class. It specifies that the foreach loops should be replaced with Built-in Python Functions.
+    This prompt tells the agent to refactor the **JsonLoanRepository** and **JsonPatronRepository** classes. It specifies that the foreach loops should be replaced with Built-in Python Functions.
 
 1. Monitor the agent's progress as it refactors the code.
 
@@ -814,12 +819,13 @@ Use the following steps to complete this section of the exercise:
 
 1. Once the agent has finished, take a minute to review the suggested updates.
 
-    The changes made in JsonLoanRepository should be:
-        - `update_patron` now uses `next` with `enumerate` for efficient index lookup.
-        - `search_patrons` uses a generator expression and `sorted` for concise, readable code.
-        - All manual bubble sort and redundant code have been removed.
+    The changes made in JsonPatronRepository should be similar to the following:
 
-    > **NOTE:** No changes were needed for JsonPatronRepository, as it already uses built-in functions and comprehensions for filtering and searching.
+    - `update_patron` now uses `next` with `enumerate` for efficient index lookup.
+    - `search_patrons` uses a generator expression and `sorted` for concise, readable code.
+    - All manual bubble sort and redundant code have been removed.
+
+    > **NOTE:** The agent might make few or no changes to JsonLoanRepository, because you already refactored it to use built-in functions and comprehensions in the previous section.
 
     The suggested updates should look similar to the following code:
 
@@ -849,7 +855,11 @@ These updates make the code more concise, readable, and Pythonic while preservin
 
 Now that you've refactored the code, it's time to test and run the application to ensure that everything is working correctly. You'll also test the application to ensure that the refactored code is functioning as expected.
 
-1. To run the application in Visual Studio Code using Python, open **console/main.py** in the editor, press **CTRL+Shift+D** to open the Run and Debug panel, choose **Python: Current File** or another debug configuration, and then **F5** to start debugging.
+1. To run the application in Visual Studio Code using Python, open **library/console/main.py** in the editor, and then press **F5** (or select **Run** > **Start Debugging**). If you're prompted to select a debugger, select **Python Debugger**, and then select **Python File**.
+
+    The application runs in the integrated terminal. You can also run the application without the debugger by running `python console/main.py` from the **library** folder.
+
+    > **TIP**: The following steps assume the original sample data. If you returned a book while running the application earlier, restore the sample data first by running `git checkout -- library/infrastructure/Json` in a terminal from the **AccelerateDevGHCopilot** folder.
 
     The following steps guide you through a simple use case.
 
@@ -857,7 +867,7 @@ Now that you've refactored the code, it's time to test and run the application t
 
     You should see a list of patrons that match the search query.
 
-    > **NOTE**: The application uses a case-sensitive search process.
+    > **NOTE**: The patron search isn't case-sensitive, and it matches any part of the patron's name.
 
 1. At the "Input Options" prompt, type **2** and then press Enter.
 
@@ -889,11 +899,11 @@ Now that you've refactored the code, it's time to test and run the application t
 
 1. At the "Input Options" prompt, type **q** and then press Enter.
 
-1. Stop the debug session.
+1. Verify that the application exits and the debug session ends. If the debug session is still running, stop it.
 
 ## Summary
 
-In this exercise, the focus was on refactoring and improving existing code with the help of GitHub Copilot. You systematically enhanced the codebase by replacing manual loops and repetitive patterns with Pythonic constructs such as list comprehensions, generator expressions, and built-in functions. You used GitHub Copilot's various modes—Ask, Inline, Edit, and Agent—to analyze code, generate refactoring suggestions, and apply improvements directly in Visual Studio Code. These approaches improved code quality, readability, maintainability, and performance. With these skills, you can now confidently refactor and modernize Python projects, making your codebase more robust and efficient as you continue to develop new features.
+In this exercise, the focus was on refactoring and improving existing code with the help of GitHub Copilot. You systematically enhanced the codebase by replacing manual loops and repetitive patterns with Pythonic constructs such as list comprehensions, generator expressions, and built-in functions. You used GitHub Copilot's Ask mode, Inline Chat, and Agent mode to analyze code, generate refactoring suggestions, and apply improvements directly in Visual Studio Code. These approaches improved code quality, readability, maintainability, and performance. With these skills, you can now confidently refactor and modernize Python projects, making your codebase more robust and efficient as you continue to develop new features.
 
 ## Clean up
 

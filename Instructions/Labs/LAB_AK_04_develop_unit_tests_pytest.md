@@ -16,7 +16,7 @@ The large language models behind GitHub Copilot are trained on a variety of code
 
 This exercise should take approximately **25** minutes to complete.
 
-> **IMPORTANT**: To complete this exercise, you must provide your own GitHub account and GitHub Copilot subscription. If you don't have a GitHub account, you can <a href="https://go.microsoft.com/fwlink/?linkid=2320148" target="_blank">sign up</a> for a free individual account and use a GitHub Copilot Free plan to complete the exercise. If you have access to a GitHub Copilot Pro, GitHub Copilot Pro+, GitHub Copilot Business, or GitHub Copilot Enterprise subscription from within your lab environment, you can use your existing GitHub Copilot subscription to complete this exercise.
+> **IMPORTANT**: To complete this exercise, you must provide your own GitHub account and GitHub Copilot subscription. If you don't have a GitHub account, you can <a href="https://github.com/" target="_blank">sign up</a> for a free individual account and use a GitHub Copilot Free plan to complete the exercise. If you have access to a GitHub Copilot Pro, GitHub Copilot Pro+, GitHub Copilot Business, or GitHub Copilot Enterprise subscription from within your lab environment, you can use your existing GitHub Copilot subscription to complete this exercise.
 
 ## Before you start
 
@@ -24,8 +24,11 @@ Your lab environment MUST include the following resources:
 
 - Git 2.48 or later.
 - Python 3.10 or later
+- The pytest package for Python
 - Access to a GitHub account with GitHub Copilot enabled.
 - Visual Studio Code (version 1.116 or later) with the Python Extension for VS Code installed
+
+> **IMPORTANT**: pytest isn't included with Python or with the Python extension for Visual Studio Code. To install pytest, run `python -m pip install pytest` in a terminal. To verify the installation, run `python -m pytest --version`. For more information, see <a href="https://microsoftlearning.github.io/mslearn-github-copilot-dev/Instructions/Labs/LAB_AK_00_configure_lab_environment_py.html" target="_blank">Configure your lab environment resources</a>.
 
 If you're using a local PC as a lab environment for this exercise:
 
@@ -79,7 +82,7 @@ You need to clone the training repository and then open the library project in V
 
 Use the following steps to set up the library application:
 
-> **NOTE**: If you already cloned the `mslearn-github-copilot-dev` repository for a previous exercise, skip the cloning steps below. Open the cloned repository in Visual Studio Code and continue with the verification step.
+> **NOTE**: If you already cloned the `mslearn-github-copilot-dev` repository for a previous exercise, skip the cloning steps below and continue with the step that opens the exercise folder.
 
 1. Open a new Visual Studio Code window.
 
@@ -91,9 +94,13 @@ Use the following steps to set up the library application:
 
 1. When the file selection dialog appears, create a new folder in a convenient location to hold the repository (for example, `learn-github-copilot`), select it, and then click **Select as Repository Destination**.
 
-1. After the clone completes, select **Open** to open the cloned repository in Visual Studio Code.
+1. After the clone completes, open the exercise folder as your workspace.
 
-1. In the Visual Studio Code Explorer view, navigate to the `LabFiles/04-python-develop-unit-tests-pytest/AccelerateDevGHCopilot` folder and verify the following project structure:
+    Select **File** > **Open Folder**, browse to the `LabFiles/04-python-develop-unit-tests-pytest/AccelerateDevGHCopilot` folder inside the folder where you cloned the repository, and then select **Select Folder**.
+
+    > **IMPORTANT**: Open the **AccelerateDevGHCopilot** folder as your workspace, not the root of the cloned repository. The repository contains the project files for several exercises, and many of them use the same file names. When the repository root is your workspace, prompts that use **#codebase** can return results from other exercises, and test tools can discover tests from other exercises.
+
+1. In the Visual Studio Code Explorer view, verify the following project structure:
 
     - AccelerateDevGHCopilot/library
         ├── application_core
@@ -144,7 +151,7 @@ Use the following steps to complete this section of the exercise:
 1. To learn about the existing unit test project, enter the following prompt:
 
     ```plaintext
-    @workspace Explain the approach to unit testing that's been implemented in this workspace.
+    #codebase Explain the approach to unit testing that's been implemented in this workspace.
     ```
 
     This prompt asks GitHub Copilot to explain the approach to unit testing in the context of the workspace. Adding relevant files to the Chat context improves the response.
@@ -169,12 +176,12 @@ Use the following steps to complete this section of the exercise:
     >
     > - **Mocking**: Repository methods are mocked to control return values and isolate logic.
     >
-    > See examples in `library2/tests/test_patron_service.py` and `library2/tests/test_loan_service.py`.
+    > See examples in `library/tests/test_patron_service.py` and `library/tests/test_loan_service.py`.
 
 1. To analyze the benefits of the current approach, enter the following prompt:
 
     ```plaintext
-    @workspace What are the benefits of this approach to unit testing?
+    #codebase What are the benefits of this approach to unit testing?
     ```
 
 1. Take a minute to review GitHub Copilot's response.
@@ -200,7 +207,7 @@ Use the following steps to complete this section of the exercise:
 1. To ask GitHub Copilot for help extending the UnitTests project, enter the following prompt:
 
     ```plaintext
-    @workspace How can I extend the `tests` project to begin testing methods in the `library\infrastructure` project? 
+    #codebase How can I extend the `tests` project to begin testing methods in the `library\infrastructure` project?
     Provide a process overview.
     ```
 
@@ -210,7 +217,7 @@ Use the following steps to complete this section of the exercise:
 
     >You should see an explanation that's similar to the following example:
     >
-    >To extend the `tests` project to cover methods in the `library4Test/infrastructure` project, follow this process:
+    >To extend the `tests` project to cover methods in the `library/infrastructure` project, follow this process:
     >
     >1. **Identify Target Methods**  
     >   Review the code in `infrastructure/` (e.g., `json_data.py`, `json_loan_repository.py`, `json_patron_repository.py`) and select the methods you want to test.
@@ -291,7 +298,7 @@ Use the following steps to complete this section of the exercise:
     ```plaintext
 
     Add a `test_json_loan_repository.py` file to the **library\tests** directory. Create a class named `TestJsonLoanRepository`. 
-    In the `TestJsonLoneRepository` class create a stub class named `get_loan`. Add a reference to classes tested.
+    In the `TestJsonLoanRepository` class create a stub method named `get_loan`. Add a reference to classes tested.
 
     ```
 
@@ -354,13 +361,13 @@ Use the following steps to complete this section of the exercise:
 
 ### Prepare to create unit tests for the GetLoan method
 
-In this section of the exercise, you use GitHub Copilot's Edit mode to create unit tests for the **GetLoan** method in the **JsonLoanRepository** class (**json_loan_repository.py**).
+In this section of the exercise, you use GitHub Copilot's Agent mode to create unit tests for the **GetLoan** method in the **JsonLoanRepository** class (**json_loan_repository.py**).
 
 Use the following steps to complete this section of the exercise:
 
-1. In the Chat view, select the **Set Mode** button, and then select **Edit**.
+1. Ensure that **Agent** is selected in the Chat view's mode dropdown.
 
-    Use the Edit mode to update selected files. Responses are displayed as code suggestions in the code editor.
+    In Agent mode, GitHub Copilot edits the files in your workspace directly. The code editor shows the suggested changes with **Keep** and **Undo** controls.
 
 1. Open the **json_loan_repository.py** file from the **library\infrastructure** folder.
 
@@ -470,7 +477,7 @@ For unit testing `get_loan`:
 - You can use a real `JsonLoanRepository` object to test the case where no matching ID is found. Specify a loan ID that you know isn't present (e.g., a value over 100).
 - You'll need a `JsonData` object to create a real `JsonLoanRepository`. If your test project doesn't have access to the production `JsonData`, create a test instance or mock as needed.
 
-### Use the Edit mode to create unit tests
+### Use Agent mode to create unit tests
 
 **Files to include for context in tests:**
 
@@ -484,7 +491,7 @@ For unit testing `get_loan`:
 - From the **tests** folder.
   - `test_json_loan_repository.py`
   
-1. Enter the following Edit prompt:
+1. Enter the following prompt:
 
     ```plaintext
 
@@ -529,7 +536,7 @@ For unit testing `get_loan`:
 
     ```
 
-1. In the Chat view (Edit mode), to accept all updates, select **Keep**.
+1. In the Chat view, to accept all updates, select **Keep**.
 
 1. Add the following files to the Chat context:
 
@@ -542,7 +549,7 @@ For unit testing `get_loan`:
 1. Select the contents of the **test_json_loan_repository.py** file, and then enter the following prompt in the Chat view:
 
     ```plaintext
-    @workspace Update the `test_json_loan_repository` test file and address the following:
+    #codebase Update the `test_json_loan_repository` test file and address the following:
     - Use import system paths to the relative library root that match this project’s folder structure.
     - Ensure the Loan class is imported correctly.
     - Confirm datetime and timedelta are imported if used.
@@ -554,7 +561,7 @@ For unit testing `get_loan`:
 
     This prompt asks GitHub Copilot to suggest a unit test for the `JsonLoanRepository.get_loan` method in Python. The unit test should verify the scenario where a loan ID exists in the test data. The test should use a `DummyJsonData` instance to provide sample loans, create a `JsonLoanRepository` with this data, call `get_loan` with a valid loan ID, and use assertions to check that the returned loan has the expected ID. The loan ID should be present in the `DummyJsonData.loans` list.
 
-1. Take a minute to review the `test_patron_service.py` updates suggested by GitHub Copilot.
+1. Take a minute to review the `test_json_loan_repository.py` updates suggested by GitHub Copilot.
 
     You should see a code suggestion that's similar to the following code snippet:
 
@@ -563,7 +570,7 @@ For unit testing `get_loan`:
     import sys
     import unittest
     from pathlib import Path
-    sys.path.append(str(Path(**file**).resolve().parent.parent))
+    sys.path.append(str(Path(__file__).resolve().parent.parent))
     from infrastructure.json_loan_repository import JsonLoanRepository
     from application_core.entities.loan import Loan
     from application_core.entities.book_item import BookItem
@@ -571,7 +578,7 @@ For unit testing `get_loan`:
     from datetime import datetime, timedelta
     
     class DummyJsonData:
-        def **init**(self):
+        def __init__(self):
             self.loans = []
             self.save_loans_called = False
     
@@ -599,7 +606,7 @@ For unit testing `get_loan`:
             loan = self._json_loan_repository.get_loan(999)
             self.assertIsNone(loan)
     
-    if **name** == "**main**":
+    if __name__ == "__main__":
         unittest.main()
 
     ```
@@ -608,7 +615,7 @@ For unit testing `get_loan`:
 
 1. In the Chat view, to accept all updates, select **Keep**.
 
-1. Run unittest tests on portions of the **AccelerateDevGitHubCopilot** project to ensure there are no obvious errors. In the terminal at the \library prompt enter:
+1. Run the unit tests to ensure that there are no obvious errors. In a terminal, navigate to the **library** folder (for example, run `cd library`), and then enter:
 
     ```plaintext
     python -m unittest discover -v tests
@@ -617,22 +624,25 @@ For unit testing `get_loan`:
 1. Compare to running pytest (expect same result with different output formats).
 
     ```plaintext
-    pytest tests -v
+    python -m pytest tests -v
     ```
 
-1. manually test:
+1. Manually test the application:
 
     ```plaintext
-    python console\main.py
+    python console/main.py
     ```
 
     A basic test is to:
-        1. search for user name, enter: **one**
-        1. select a listed patron, enter: **1**
-        1. select "b", enter: **b**
-        1. search for a book: **Twenty**
-        1. checkout book, enter: **y**
-        1. quit, enter: **q**
+
+    1. Search for a patron name, enter: **one**
+    1. Select a listed patron, enter: **1**
+    1. Check book availability, enter: **b**
+    1. Search for a book, enter: **Twenty**
+    1. Check out the book, enter: **y**
+    1. Quit, enter: **q**
+
+    > **TIP**: Checking out a book updates the sample data in **library/infrastructure/Json/Loans.json**. To restore the original sample data, run `git checkout -- infrastructure/Json` from the **library** folder.
 
 ### Use Copilot Inline editor Chat to create unit tests
 
@@ -668,13 +678,15 @@ For unit testing `get_loan`:
 
     ```
 
-    >**NOTE** Coplot Inline Chat might also crate some mocking data, depending on the implementation.
+    >**NOTE** Copilot Inline Chat might also create some mocking data, depending on the implementation.
 
 ### Enable Pytest
 
 Compared to Unittest, Pytest some advantages such as concise syntax, features like fixtures and parameterization, and better failure reporting. Pytest makes tests easier to write and maintain and Pytest runs Unittest test cases.
 
-1. Pytest is enabled from the install of the <a href="https://marketplace.visualstudio.com/items?itemName=ms-python.python" target="_blank">Visual Studio Microsoft Python extension</a>, install if needed.
+1. Ensure that pytest is installed in the Python environment that Visual Studio Code uses.
+
+    The <a href="https://marketplace.visualstudio.com/items?itemName=ms-python.python" target="_blank">Python extension for Visual Studio Code</a> provides the test integration, but it doesn't install pytest. If you didn't install pytest before you started this exercise, run `python -m pip install pytest` in a terminal.
 
 1. Select the flask icon  ![Screenshot showing the test flask icon.](./Media/m04-pytest-flask-py.png) on the toolbar once tests are discovered. If the icon isn't present review the previous instructions
 
@@ -689,26 +701,26 @@ Compared to Unittest, Pytest some advantages such as concise syntax, features li
 
 1. Select Pytest from the options.
 
-1. Choose the folder containing your test code (`library\`)
+1. Choose the **library** folder, which contains your test code.
 
 1. Select the play icon to run tests.
     ![Screenshot showing the pytest results.](./Media/m04-pytest-configure-results-py.png)
 
-1. Optionally, run the ptytest command from the `library` path in the terminal passing the path to the **tests** folder and the `-v` "verbose" command `-vv` command (or `-vv` "very verbose"):
+1. Optionally, run pytest from the **library** folder in the terminal. Pass the path to the **tests** folder and the `-v` ("verbose") option, or the `-vv` ("very verbose") option:
 
     ```plaintext
-    pytest tests -v
+    python -m pytest tests -v
     ```
 
 >**NOTE** Further assistance with PyTest configuration is available in the articles: <a href="https://marketplace.visualstudio.com/items?itemName=ms-python.python" target="_blank">Visual Studio Microsoft Python extension</a> and <a href="https://code.visualstudio.com/docs/python/testing" target="_blank">Python testing in Visual Studio Code</a>.
 
 The previous steps & command will run your Unittest (and Pytest test) cases.
 
-    >**NOTE**: Although the code was run using **Pytest** the report states that the **unittest** framework was used because there are no Pytest specific test formatted items created at this point in the lab. **Pytest** also runs all **unitest** formatted tests along with any Pytest test cases.
+    >**NOTE**: Although the code was run using **Pytest** the report states that the **unittest** framework was used because there are no Pytest specific test formatted items created at this point in the lab. **Pytest** also runs all **unittest** formatted tests along with any Pytest test cases.
 
 ### Include Pytest test cases
 
-Add Pytest-style test functions with GitHub Copilot Chat **Edit mode**, Provide the following files from library\tests:
+Add Pytest-style test functions with GitHub Copilot Chat **Agent mode**. Add the following files from library\tests to the Chat context:
 
 - test_json_loan_repository.py
 - test_loan_service.py
@@ -744,12 +756,11 @@ Add Pytest-style test functions with GitHub Copilot Chat **Edit mode**, Provide 
     - If the fix has to be made another file it can easier to select open in chat. and ask Copilot to provide the fit
 
     ```plaintext
-    @workspace provide the fix for the test failure
+    #codebase Provide the fix for the test failure
     ```
 
 ## Summary
-<!-- HERE -->
-In this exercise, you learned how to use GitHub Copilot to accelerate the development of unit tests in a Python application ato use Pytest and run. You used GitHub Copilot's Chat view in Ask mode, Agent mode, and Edit mode. You used Ask mode to examine the existing unit testing approach, Agent mode to create project folders and a new test class, and Edit mode to create unit tests. You also used GitHub Copilot's code completion feature to create a unit test.
+In this exercise, you learned how to use GitHub Copilot to accelerate the development of unit tests in a Python application, and how to run the tests by using pytest. You used GitHub Copilot's Chat view in Ask mode and Agent mode. You used Ask mode to examine the existing unit testing approach, and Agent mode to create a new test class and unit tests. You also used GitHub Copilot's code completion feature to create a unit test.
 
 ## Clean up
 

@@ -4,6 +4,7 @@ from application_core.interfaces.ipatron_repository import IPatronRepository
 from application_core.interfaces.iloan_repository import ILoanRepository
 from application_core.interfaces.iloan_service import ILoanService
 from application_core.interfaces.ipatron_service import IPatronService
+from application_core.enums.loan_return_status import LoanReturnStatus
 
 class ConsoleApp:
     def __init__(
@@ -147,7 +148,8 @@ class ConsoleApp:
             return ConsoleState.PATRON_SEARCH
         elif selection == 'r':
             status = self._loan_service.return_loan(loan.id)
-            print("Book was successfully returned.")
+            if status == LoanReturnStatus.SUCCESS:
+                print("Book was successfully returned.")
             print(status)
             self.selected_loan_details = self._loan_repository.get_loan(loan.id)
             return ConsoleState.LOAN_DETAILS

@@ -31,15 +31,17 @@ Complete the following steps to verify that your lab environment is configured c
 
     If necessary, you can download Git using the following URL: <a href="https://git-scm.com/downloads" target="_blank">Download Git</a>.
 
-1. Verify that the latest LTS or STS version of the .NET SDK is installed in your lab environment.
+1. Verify that the .NET 10 SDK is installed in your lab environment.
 
-    Run the following command in a terminal window to check the installed version of the .NET SDK:
+    The exercise projects target .NET 10, which is a long-term support (LTS) release. Run the following command in a terminal window to list the installed versions of the .NET SDK:
 
     ```dotnetcli
-    dotnet --version
+    dotnet --list-sdks
     ```
 
-    If necessary, you can download the .NET SDK using the following URL: <a href="https://dotnet.microsoft.com/download/dotnet" target="_blank">Download .NET SDK</a>.
+    The list should include a version that starts with **10.0**. If necessary, you can download the .NET 10 SDK using the following URL: <a href="https://dotnet.microsoft.com/download/dotnet/10.0" target="_blank">Download .NET 10 SDK</a>.
+
+    > **NOTE**: The exercise projects can also run on a newer version of .NET if the .NET 10 runtime isn't installed. However, installing the .NET 10 SDK is recommended.
 
 1. Verify that Visual Studio Code and the C# Dev Kit extension are installed in your lab environment.
 
@@ -57,4 +59,4 @@ Complete the following steps to verify that your lab environment is configured c
 
     If you have an individual GitHub account, but you don't have a GitHub Copilot subscription, you can set up a GitHub Copilot Free plan either from the GitHub settings page or Visual Studio Code during a training exercise.
 
-    > **IMPORTANT**: GitHub Copilot Free is a limited version of GitHub Copilot intended for learning and evaluation purposes. It includes up to 2,000 code completions per month and limited access to Copilot Chat and other AI-powered features. If you use GitHub Copilot Free outside of the training exercises, you may reach its usage limits before completing the course. GitHub Copilot billing and usage limits changed on June 1, 2026, and are now based on usage rather than Premium Requests. Usage limits and included capabilities may vary by plan and can change over time.
+    > **IMPORTANT**: GitHub Copilot Free is a limited version of GitHub Copilot intended for learning and evaluation purposes. It includes a monthly allowance of code completions and limited access to Copilot Chat and other AI-powered features. If you use GitHub Copilot Free outside of the training exercises, you may reach its usage limits before completing the course. Usage limits and included capabilities vary by plan and can change over time. For the current limits, see <a href="https://docs.github.com/copilot/get-started/plans" target="_blank">Plans for GitHub Copilot</a>.
