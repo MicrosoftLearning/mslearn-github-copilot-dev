@@ -232,7 +232,7 @@ public class ConsoleApp
         }
         else if (action == CommonActions.SearchBooks)
         {
-            await SearchBooks();
+           // await SearchBooks();
             return ConsoleState.PatronDetails;
         }
 
