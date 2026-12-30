@@ -34,6 +34,7 @@ namespace UnitTests.Infrastructure.JsonLoanRepositoryTests
                 PatronId = 22,
                 LoanDate = DateTime.Parse("2023-12-08T00:40:43.1808862"),
                 DueDate = DateTime.Parse("2023-12-22T00:40:43.1808862"),
+                
                 ReturnDate = null
             };
 

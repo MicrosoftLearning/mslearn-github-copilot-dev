@@ -346,7 +346,7 @@ This workspace contains a .NET Aspire solution for a Todo List application, incl
 
 ## Coding/Response Guidelines  
 
-- Prefer .NET 9 idioms and minimal API patterns.  
+- Prefer .NET 10 idioms and minimal API patterns.
 - Use dependency injection and configuration best practices.  
 - For Blazor, use component-based design and leverage `@inject` for services.  
 - When suggesting code, reference the relevant project and file.  

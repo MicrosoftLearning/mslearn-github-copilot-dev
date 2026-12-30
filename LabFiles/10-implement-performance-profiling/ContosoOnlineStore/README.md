@@ -73,7 +73,7 @@ ContosoOnlineStore/
 ## Getting Started
 
 ### Prerequisites
-- .NET 9.0 SDK
+- .NET 10.0 SDK
 - Visual Studio Code or Visual Studio
 - GitHub Copilot extension
 

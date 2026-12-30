@@ -530,9 +530,9 @@ Use the following steps to complete this task:
 
     ```plaintext
     Restore complete (0.6s)
-      ContosoOnlineStore succeeded (0.6s) → C:\Users\cahowd\Desktop\GHCopilotEx10LabApps\ContosoOnlineStore\bin\Debug\net9.0\ContosoOnlineStore.dll
-      ContosoOnlineStore.Tests succeeded (0.2s) → bin\Debug\net9.0\ContosoOnlineStore.Tests.dll
-    [xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.4.5+1caef2f33e (64-bit .NET 9.0.9)
+      ContosoOnlineStore succeeded (0.6s) → C:\Users\cahowd\Desktop\GHCopilotEx10LabApps\ContosoOnlineStore\bin\Debug\net10.0\ContosoOnlineStore.dll
+      ContosoOnlineStore.Tests succeeded (0.2s) → bin\Debug\net10.0\ContosoOnlineStore.Tests.dll
+    [xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.4.5+1caef2f33e (64-bit .NET 10.0)
     [xUnit.net 00:00:02.94]   Discovering: ContosoOnlineStore.Tests
     [xUnit.net 00:00:03.02]   Discovered:  ContosoOnlineStore.Tests
     [xUnit.net 00:00:03.02]   Starting:    ContosoOnlineStore.Tests
